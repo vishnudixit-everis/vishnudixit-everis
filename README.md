@@ -1,11 +1,11 @@
 ![Vishnu Dixit — AI & Full-Stack Engineer](./ai-engineer-banner.svg)
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/v1shnudixit/"><img src="./assets/links/linkedin.svg" alt="LinkedIn" width="67" height="19"/></a> ·
-  <a href="https://leetcode.com/u/v1shnudixit/"><img src="./assets/links/leetcode.svg" alt="LeetCode" width="69" height="19"/></a> ·
-  <a href="https://takeuforward.org/profile/v1shnudixit"><img src="./assets/links/takeuforward.svg" alt="TakeUForward" width="110" height="19"/></a> ·
-  <a href="https://potfoliovishnu.vercel.app/"><img src="./assets/links/portfolio.svg" alt="Portfolio" width="65" height="19"/></a> ·
-  <a href="https://github.com/vishnudixit-everis?tab=repositories"><img src="./assets/links/github-projects.svg" alt="GitHub Projects" width="116" height="19"/></a>
+  <a href="https://www.linkedin.com/in/v1shnudixit/"><img src="./assets/links/linkedin.svg?v=violet" alt="LinkedIn" width="67" height="19"/></a> ·
+  <a href="https://leetcode.com/u/v1shnudixit/"><img src="./assets/links/leetcode.svg?v=violet" alt="LeetCode" width="69" height="19"/></a> ·
+  <a href="https://takeuforward.org/profile/v1shnudixit"><img src="./assets/links/takeuforward.svg?v=violet" alt="TakeUForward" width="110" height="19"/></a> ·
+  <a href="https://potfoliovishnu.vercel.app/"><img src="./assets/links/portfolio.svg?v=violet" alt="Portfolio" width="65" height="19"/></a> ·
+  <a href="https://github.com/vishnudixit-everis?tab=repositories"><img src="./assets/links/github-projects.svg?v=violet" alt="GitHub Projects" width="116" height="19"/></a>
 </p>
 
 ## About me
