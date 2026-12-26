@@ -4,7 +4,7 @@
   <a href="https://www.linkedin.com/in/v1shnudixit/"><strong>LinkedIn</strong></a> ·
   <a href="https://leetcode.com/u/v1shnudixit/"><strong>LeetCode</strong></a> ·
   <a href="https://takeuforward.org/profile/v1shnudixit"><strong>TakeUForward</strong></a> ·
-  <a href="https://github.com/vishnudixit-everis/portfolio"><strong>Portfolio repository</strong></a> ·
+  <a href="https://potfoliovishnu.vercel.app/"><strong>Portfolio</strong></a> ·
   <a href="https://github.com/vishnudixit-everis?tab=repositories"><strong>GitHub Projects</strong></a>
 </p>
 
@@ -32,7 +32,7 @@ I'm Vishnu Dixit, an **AI & Full-Stack Engineer** focused on building intelligen
 
 | Project | Engineering focus |
 | :--- | :--- |
-| [**Developer Portfolio**](https://github.com/vishnudixit-everis/portfolio) | Responsive portfolio with project filtering, animated UI and metadata. **Next.js · TypeScript · Tailwind CSS · Framer Motion** |
+| [**Developer Portfolio**](https://github.com/vishnudixit-everis/portfolio) | [Live website](https://potfoliovishnu.vercel.app/) · Responsive portfolio with project filtering, animated UI and metadata. **Next.js · TypeScript · Tailwind CSS · Framer Motion** |
 | [**SwiftTorrent**](https://github.com/vishnudixit-everis/swiftTorrentMaster) | Peer-to-peer file-sharing exploration using the BitTorrent protocol. **Go · Networking · Distributed systems** |
 | [**SecureChat**](https://github.com/vishnudixit-everis/secureChatMaster) | Privacy-focused client/server messaging and encryption exploration. **Python · Networking · Cryptography** |
 | [**CRUD with EJS**](https://github.com/vishnudixit-everis/CRUD-Operations-with-EJS-and-Server-side-Rendering) | Server-rendered create, read, update and delete workflows. **Node.js · Express · EJS** |
