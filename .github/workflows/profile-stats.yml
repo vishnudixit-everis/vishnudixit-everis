@@ -2,7 +2,7 @@ name: Refresh profile stats
 
 on:
   schedule:
-    - cron: '17 0 * * *'
+    - cron: '30 13 * * *'
   workflow_dispatch:
   push:
     paths:
