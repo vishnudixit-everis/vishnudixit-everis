@@ -1,0 +1,187 @@
+name: Refresh profile stats
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/profile-stats.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the public contribution calendar and refresh README
+        env:
+          PROFILE_LOGIN: vishnudixit-everis
+        run: |
+          python3 - <<'PY'
+          from datetime import date, datetime, timedelta, timezone
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import quote, urlencode
+          from urllib.request import Request, urlopen
+          import re
+          import time
+          import os
+
+          # Public GitHub calendar only: no PAT, cookies, private repo access,
+          # or private repository names. Private counts appear anonymously
+          # when the profile owner enables that GitHub setting.
+          class CalendarParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.cells = []
+                  self.tips = {}
+                  self.tip = None
+                  self.buffer = []
+
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if a.get("data-date") and (a.get("data-level") is not None or a.get("data-count") is not None):
+                      self.cells.append(a)
+                  if tag == "tool-tip" and a.get("for"):
+                      self.tip = a["for"]
+                      self.buffer = []
+
+              def handle_data(self, data):
+                  if self.tip:
+                      self.buffer.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag == "tool-tip" and self.tip:
+                      self.tips[self.tip] = " ".join("".join(self.buffer).split())
+                      self.tip = None
+
+          def parse_calendar(html, today):
+              parser = CalendarParser()
+              parser.feed(html)
+              days = {}
+              for cell in parser.cells:
+                  day = date.fromisoformat(cell["data-date"])
+                  raw = cell.get("data-count")
+                  if raw is not None:
+                      count = int(raw)
+                  else:
+                      tip = parser.tips.get(cell.get("id"), "")
+                      if re.match(r"^No contributions?\b", tip, re.I):
+                          count = 0
+                      else:
+                          match = re.match(r"^([\d,]+) contributions?\b", tip, re.I)
+                          if not match:
+                              raise ValueError("A daily contribution count could not be read")
+                          count = int(match.group(1).replace(",", ""))
+                  if count < 0 or ("data-level" in cell and (cell["data-level"] == "0") != (count == 0)):
+                      raise ValueError("Invalid daily contribution count")
+                  if day in days and days[day] != count:
+                      raise ValueError("Conflicting daily contribution counts")
+                  days[day] = count
+              ordered = sorted(days)
+              if not 364 <= len(ordered) <= 367:
+                  raise ValueError("Incomplete past-year calendar")
+              if ordered[-1] not in (today, today - timedelta(days=1)):
+                  raise ValueError("Calendar is stale")
+              if any(b - a != timedelta(days=1) for a, b in zip(ordered, ordered[1:])):
+                  raise ValueError("Missing calendar dates")
+              return ordered, days
+
+          login = os.environ["PROFILE_LOGIN"]
+          today = datetime.now(timezone.utc).date()
+          urls = [
+              f"https://github.com/users/{quote(login)}/contributions",
+              f"https://github.com/{quote(login)}?" + urlencode({
+                  "action": "show", "controller": "profiles",
+                  "tab": "contributions", "user_id": login,
+              }),
+          ]
+          calendar = None
+          for attempt in range(3):
+              for url in urls:
+                  try:
+                      req = Request(url, headers={
+                          "User-Agent": "ProfileStatsRefresh/1.0",
+                          "Accept": "text/html",
+                          "Accept-Language": "en-US,en;q=0.9",
+                      })
+                      with urlopen(req, timeout=25) as response:
+                          html = response.read(5_000_001)
+                      if len(html) > 5_000_000:
+                          raise ValueError("Unexpected calendar response size")
+                      calendar = parse_calendar(html.decode("utf-8"), today)
+                      break
+                  except (OSError, UnicodeError, ValueError) as exc:
+                      print(f"Calendar attempt {attempt + 1}: {type(exc).__name__}")
+              if calendar is not None:
+                  break
+              time.sleep(2 ** attempt)
+          if calendar is None:
+              raise SystemExit("No complete calendar available; existing stats preserved.")
+
+          dates, days = calendar
+          total = sum(days.values())
+          longest = run = 0
+          for day in dates:
+              run = run + 1 if days[day] else 0
+              longest = max(longest, run)
+
+          # Today may still be in progress, so an empty today does not end
+          # an otherwise active streak through yesterday.
+          i = len(dates) - 1
+          if dates[i] == today and not days[dates[i]]:
+              i -= 1
+          current = 0
+          while i >= 0 and days[dates[i]]:
+              current += 1
+              i -= 1
+
+          def day_label(n):
+              return f"{n} day" if n == 1 else f"{n} days"
+
+          def badge(label, value, color, alt=None):
+              message = quote(label, safe="") + "-" + quote(str(value), safe="") + "-" + color
+              return f'  <img alt="{alt or label}: {value}" src="https://img.shields.io/badge/{message}?style=for-the-badge&amp;labelColor=1e1b4b"/>'
+
+          start = "<!-- PROFILE-STATS:START -->"
+          end = "<!-- PROFILE-STATS:END -->"
+          block = "\n".join([
+              start,
+              '<p align="center">',
+              badge("Contributions (past year)", total, "4f46e5"),
+              badge("Current streak", day_label(current), "4f46e5"),
+              badge("Longest streak", day_label(longest), "86198f", "Longest streak (past year)"),
+              "</p>",
+              "",
+              f"<sub>Updated {today.isoformat()} UTC from GitHub's native contribution calendar. Includes anonymized private contributions when enabled. Contributions include more than commits; streaks cover the displayed past-year calendar.</sub>",
+              end,
+          ])
+          path = Path("README.md")
+          original = path.read_text(encoding="utf-8")
+          pattern = re.escape(start) + r"[\s\S]*?" + re.escape(end)
+          if len(re.findall(pattern, original)) != 1:
+              raise SystemExit("Expected exactly one profile-stats block; README unchanged.")
+          updated = re.sub(pattern, lambda _: block, original, count=1)
+          if updated != original:
+              path.write_text(updated, encoding="utf-8")
+          print(f"Calendar: {total} contributions; current streak {current}; longest {longest}.")
+          PY
+      - name: Commit only the updated README
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Profile stats are already current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'chore: refresh profile contribution stats'
+          git push
