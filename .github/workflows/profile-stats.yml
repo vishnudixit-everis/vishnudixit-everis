@@ -30,6 +30,7 @@ jobs:
           from datetime import date, datetime, timedelta, timezone
           from html.parser import HTMLParser
           from pathlib import Path
+          from zoneinfo import ZoneInfo
           from urllib.parse import quote, urlencode
           from urllib.request import Request, urlopen
           import re
@@ -103,7 +104,7 @@ jobs:
               return normalize_calendar(days, today)
 
           login = os.environ["PROFILE_LOGIN"]
-          today = datetime.now(timezone.utc).date()
+          today = datetime.now(ZoneInfo('Asia/Kolkata')).date()
           urls = [
               f"https://github.com/users/{quote(login)}/contributions",
               f"https://github.com/{quote(login)}?" + urlencode({
@@ -147,11 +148,6 @@ jobs:
               return dates, normalized
 
           calendar = None
-          try:
-              calendar = graphql_calendar()
-          except (OSError, ValueError, KeyError, TypeError) as exc:
-              print(f"GraphQL unavailable: {type(exc).__name__}: {exc}")
-
           for attempt in range(3):
               if calendar is not None:
                   break
@@ -167,6 +163,7 @@ jobs:
                       if len(html) > 5_000_000:
                           raise ValueError("Unexpected calendar response size")
                       calendar = parse_calendar(html.decode("utf-8"), today)
+                      print("Read the publicly visible native calendar, including shared private counts.")
                       break
                   except (OSError, UnicodeError, ValueError) as exc:
                       print(f"Calendar attempt {attempt + 1}: {type(exc).__name__}: {exc}")
@@ -174,7 +171,12 @@ jobs:
                   break
               time.sleep(2 ** attempt)
           if calendar is None:
-              raise SystemExit("No complete calendar available; existing stats preserved.")
+              raise SystemExit("Public native calendar unavailable; existing stats preserved. No lower API-only result published.")
+          try:
+              api_dates, api_days = graphql_calendar()
+              print(f"API calendar cross-check: {sum(api_days.values())} contributions; native calendar is authoritative.")
+          except (OSError, ValueError, KeyError, TypeError) as exc:
+              print(f"API cross-check unavailable: {type(exc).__name__}: {exc}")
 
           dates, days = calendar
           total = sum(days.values())
