@@ -1,55 +1,72 @@
 ![Vishnu Dixit — AI & Full-Stack Engineer](./ai-engineer-banner.svg)
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/v1shnudixit/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-  <a href="https://github.com/vishnudixit-everis?tab=repositories"><img alt="GitHub repositories" src="https://img.shields.io/badge/GitHub-Explore_projects-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
-  <a href="https://leetcode.com/u/v1shnudixit/"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-Practice-FFA116?style=for-the-badge&logo=leetcode&logoColor=black"/></a>
-  <a href="https://takeuforward.org/profile/v1shnudixit"><img alt="TakeUForward" src="https://img.shields.io/badge/TakeUForward-DSA-DF3747?style=for-the-badge"/></a>
+  <a href="https://www.linkedin.com/in/v1shnudixit/"><strong>LinkedIn</strong></a> ·
+  <a href="https://leetcode.com/u/v1shnudixit/"><strong>LeetCode</strong></a> ·
+  <a href="https://takeuforward.org/profile/v1shnudixit"><strong>TakeUForward</strong></a> ·
+  <a href="https://github.com/vishnudixit-everis/portfolio"><strong>Portfolio</strong></a> ·
+  <a href="https://github.com/vishnudixit-everis?tab=repositories"><strong>GitHub Projects</strong></a>
 </p>
 
 ## About me
 
-I'm **Vishnu Dixit**, an **AI & Full-Stack Engineer** passionate about building intelligent, reliable software — from responsive interfaces and scalable APIs to LLM-powered agents and automated workflows.
+I'm Vishnu Dixit, an **AI & Full-Stack Engineer** focused on building intelligent applications, reliable APIs and end-to-end product experiences. My projects explore multi-agent systems, retrieval-augmented generation (RAG), computer vision, machine learning, distributed systems and automation.
 
-- **Full-stack development:** Building end-to-end web applications, backend services, and API integrations.
-- **Generative AI:** Working with LLM-powered applications, AI agents, prompt engineering, and intelligent automation.
-- **Currently exploring:** Retrieval-augmented generation (RAG), Model Context Protocol (MCP), and agentic architectures.
-- **Engineering mindset:** Clean code, reliable systems, and meaningful product experiences.
-
-## Tech stack
-
-| Area | Technologies |
-| :--- | :--- |
-| **Frontend** | React · Next.js · TypeScript · JavaScript · HTML · CSS |
-| **Backend** | Node.js · Express · Python · Go · REST APIs |
-| **Data & infrastructure** | PostgreSQL · Supabase · Git · GitHub · Vercel |
-| **Generative AI** | LLMs · AI agents · Prompt engineering · AI integrations · MCP |
-| **Exploration** | RAG · Agentic workflows · Distributed systems |
-
-## GitHub activity
-
-<p align="center">
-  <img alt="GitHub stats" width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=vishnudixit-everis&amp;theme=github_dark"/>
-  <img alt="Most used languages" width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=vishnudixit-everis&amp;theme=github_dark"/>
-</p>
-<p align="center">
-  <img alt="GitHub contribution streak" width="82%" src="https://streak-stats.demolab.com?user=vishnudixit-everis&amp;theme=dark&amp;hide_border=true&amp;background=0B1220&amp;stroke=657B8C&amp;ring=36D7C4&amp;fire=63A9F8&amp;currStreakNum=FFFFFF&amp;currStreakLabel=36D7C4&amp;sideNums=E6EDF3&amp;sideLabels=CBD9E7&amp;dates=9DAFC1"/>
-</p>
-
-<sub>Public GitHub statistics; languages are grouped by repository, including imported projects.</sub>
+- **Generative AI:** LLM-powered agents, orchestration, semantic retrieval and conversational applications.
+- **Full-stack engineering:** React and Next.js interfaces, Python/FastAPI and Node.js services, databases and API integrations.
+- **Systems & automation:** Asynchronous workflows, Docker, peer-to-peer networking and privacy-focused software.
+- **Problem solving:** Data structures and algorithms — find my practice profiles on [LeetCode](https://leetcode.com/u/v1shnudixit/) and [TakeUForward](https://takeuforward.org/profile/v1shnudixit).
 
 ## Featured projects
 
-| Project | What it's about |
-| :--- | :--- |
-| [**Portfolio**](https://github.com/vishnudixit-everis/portfolio) | Personal developer portfolio built with TypeScript. |
-| [**IMS React**](https://github.com/vishnudixit-everis/IMS-react) | A React-based application exploring frontend development. |
-| [**CRUD with EJS**](https://github.com/vishnudixit-everis/CRUD-Operations-with-EJS-and-Server-side-Rendering) | Server-rendered CRUD workflows with Node.js, Express and EJS. |
-| [**Virtual Shopping Assistant**](https://github.com/vishnudixit-everis/virtual-shopping-assistant) | A Python project exploring an AI-assisted shopping experience. |
-| [**SwiftTorrent**](https://github.com/vishnudixit-everis/swiftTorrentMaster) | A Go-based peer-to-peer file-sharing project. |
-| [**SecureChat**](https://github.com/vishnudixit-everis/secureChatMaster) | A Python messaging project focused on encryption and privacy. |
+### Generative AI & intelligent applications
 
-[Browse all my repositories →](https://github.com/vishnudixit-everis?tab=repositories)
+| Project | Engineering focus |
+| :--- | :--- |
+| [**Cyber Threat Intelligence**](https://github.com/vishnudixit-everis/cyber-threat-intel) | Multi-agent threat analysis, vulnerability assessment, RAG knowledge retrieval, report generation and real-time dashboards. **CrewAI · LangChain · FastAPI · React · PostgreSQL · Redis** |
+| [**Virtual Shopping Assistant**](https://github.com/vishnudixit-everis/virtual-shopping-assistant) | AI virtual try-on, conversational styling, visual search and personalized recommendations. **Python · FastAPI · Next.js · OpenCV · MediaPipe · CLIP · Stable Diffusion** |
+| [**Intelligent Credit Risk Analysis**](https://github.com/vishnudixit-everis/intelligentCreditRiskAnalysis) | ML and deep-learning experiments for credit scoring, with notebooks and data-versioning files. **Python · Jupyter · TensorFlow · DVC** |
+| [**Automated AI Stock Trading**](https://github.com/vishnudixit-everis/automatedAIStockTrading) | Experimental machine-learning approach to market analysis and automated trading. **Python · Jupyter · ML** |
+
+### Full-stack, systems & automation
+
+| Project | Engineering focus |
+| :--- | :--- |
+| [**Developer Portfolio**](https://github.com/vishnudixit-everis/portfolio) | Responsive portfolio with project filtering, animated UI and metadata. **Next.js · TypeScript · Tailwind CSS · Framer Motion** |
+| [**SwiftTorrent**](https://github.com/vishnudixit-everis/swiftTorrentMaster) | Peer-to-peer file-sharing exploration using the BitTorrent protocol. **Go · Networking · Distributed systems** |
+| [**SecureChat**](https://github.com/vishnudixit-everis/secureChatMaster) | Privacy-focused client/server messaging and encryption exploration. **Python · Networking · Cryptography** |
+| [**CRUD with EJS**](https://github.com/vishnudixit-everis/CRUD-Operations-with-EJS-and-Server-side-Rendering) | Server-rendered create, read, update and delete workflows. **Node.js · Express · EJS** |
+| [**Cold Mailing Bot**](https://github.com/vishnudixit-everis/coldMailingBot) | Email workflow automation project. **Python · Automation** |
+
+[Explore all public repositories →](https://github.com/vishnudixit-everis?tab=repositories)
+
+## Tech stack
+
+**Languages & full-stack**
+
+![Python, TypeScript, JavaScript, Go, React, Next.js, Node.js, Express, Tailwind CSS, FastAPI](https://skillicons.dev/icons?i=python,ts,js,go,react,nextjs,nodejs,express,tailwind,fastapi)
+
+**AI, data & infrastructure**
+
+![PyTorch, TensorFlow, OpenCV, PostgreSQL, Redis, Docker, Kubernetes, Git, GitHub, Vercel](https://skillicons.dev/icons?i=pytorch,tensorflow,opencv,postgres,redis,docker,kubernetes,git,github,vercel)
+
+**AI frameworks & patterns:** LangChain · CrewAI · RAG · LLMs · vector search · Hugging Face · MCP
+
+## GitHub activity
+
+| Contributions (past year) | Current streak | Longest streak (past year) |
+| :---: | :---: | :---: |
+| **381** | **1 day** | **8 days** |
+
+<sub>Snapshot from GitHub's native contribution calendar on 27 Dec 2026, before this README update. Includes anonymized private activity. Contributions include more than commits; live totals may change.</sub>
+
+[View the live GitHub contribution calendar](https://github.com/vishnudixit-everis)
+
+<p align="center">
+  <img alt="Public repository language breakdown" width="55%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=vishnudixit-everis&amp;theme=github_dark"/>
+</p>
+
+<sub>Languages are grouped by public repositories and include imported code; this is not a measure of private work or overall proficiency.</sub>
 
 ---
 
