@@ -4,7 +4,7 @@
   <a href="https://www.linkedin.com/in/v1shnudixit/"><strong>LinkedIn</strong></a> ·
   <a href="https://leetcode.com/u/v1shnudixit/"><strong>LeetCode</strong></a> ·
   <a href="https://takeuforward.org/profile/v1shnudixit"><strong>TakeUForward</strong></a> ·
-  <a href="https://github.com/vishnudixit-everis/portfolio"><strong>Portfolio</strong></a> ·
+  <a href="https://github.com/vishnudixit-everis/portfolio"><strong>Portfolio repository</strong></a> ·
   <a href="https://github.com/vishnudixit-everis?tab=repositories"><strong>GitHub Projects</strong></a>
 </p>
 
@@ -25,7 +25,7 @@ I'm Vishnu Dixit, an **AI & Full-Stack Engineer** focused on building intelligen
 | :--- | :--- |
 | [**Cyber Threat Intelligence**](https://github.com/vishnudixit-everis/cyber-threat-intel) | Multi-agent threat analysis, vulnerability assessment, RAG knowledge retrieval, report generation and real-time dashboards. **CrewAI · LangChain · FastAPI · React · PostgreSQL · Redis** |
 | [**Virtual Shopping Assistant**](https://github.com/vishnudixit-everis/virtual-shopping-assistant) | AI virtual try-on, conversational styling, visual search and personalized recommendations. **Python · FastAPI · Next.js · OpenCV · MediaPipe · CLIP · Stable Diffusion** |
-| [**Intelligent Credit Risk Analysis**](https://github.com/vishnudixit-everis/intelligentCreditRiskAnalysis) | ML and deep-learning experiments for credit scoring, with notebooks and data-versioning files. **Python · Jupyter · TensorFlow · DVC** |
+| [**Intelligent Credit Risk Analysis**](https://github.com/vishnudixit-everis/intelligentCreditRiskAnalysis) | Research exploration of uncertainty-aware Loss Given Default prediction with Deep Evidential Regression, notebooks and DVC data-versioning files. **Python · Jupyter · TensorFlow · DVC** |
 | [**Automated AI Stock Trading**](https://github.com/vishnudixit-everis/automatedAIStockTrading) | Experimental machine-learning approach to market analysis and automated trading. **Python · Jupyter · ML** |
 
 ### Full-stack, systems & automation
@@ -56,9 +56,9 @@ I'm Vishnu Dixit, an **AI & Full-Stack Engineer** focused on building intelligen
 
 | Contributions (past year) | Current streak | Longest streak (past year) |
 | :---: | :---: | :---: |
-| **381** | **1 day** | **8 days** |
+| **389** | **1 day** | **8 days** |
 
-<sub>Snapshot from GitHub's native contribution calendar on 27 Dec 2026, before this README update. Includes anonymized private activity. Contributions include more than commits; live totals may change.</sub>
+<sub>Snapshot from GitHub's native contribution calendar on 27 Dec 2026, after the project documentation updates, before this README refresh. Includes anonymized private activity. Contributions include more than commits; live totals may change.</sub>
 
 [View the live GitHub contribution calendar](https://github.com/vishnudixit-everis)
 
