@@ -56,7 +56,7 @@ I'm Vishnu Dixit, an **AI & Full-Stack Engineer** focused on building intelligen
 
 <!-- PROFILE-STATS:START -->
 <p align="center">
-  <img alt="Contributions (past year): 308" src="https://img.shields.io/badge/Contributions%20%28past%20year%29-308-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
+  <img alt="Contributions (past year): 367" src="https://img.shields.io/badge/Contributions%20%28past%20year%29-367-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
   <img alt="Current streak: 3 days" src="https://img.shields.io/badge/Current%20streak-3%20days-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
   <img alt="Longest streak (past year): 8 days" src="https://img.shields.io/badge/Longest%20streak-8%20days-86198f?style=for-the-badge&amp;labelColor=1e1b4b"/>
 </p>
