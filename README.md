@@ -7,7 +7,7 @@
 
 ## About me
 
-I'm **Vishnu Dixit**, a **AI & Full-Stack Engineer** passionate about building intelligent, reliable software — from responsive interfaces and scalable APIs to LLM-powered agents and automated workflows.
+I'm **Vishnu Dixit**, an **AI & Full-Stack Engineer** passionate about building intelligent, reliable software — from responsive interfaces and scalable APIs to LLM-powered agents and automated workflows.
 
 - **Full-stack development:** Building end-to-end web applications, backend services, and API integrations.
 - **Generative AI:** Working with LLM-powered applications, AI agents, prompt engineering, and intelligent automation.
