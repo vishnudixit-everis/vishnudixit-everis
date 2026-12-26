@@ -28,13 +28,13 @@ I'm **Vishnu Dixit**, a **Full-Stack & Generative AI Developer** passionate abou
 
 <p align="center">
   <img alt="GitHub stats" width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=vishnudixit-everis&amp;theme=github_dark"/>
-  <img alt="Most used languages" width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=vishnudixit-everis&amp;theme=github_dark"/>
+  <img alt="Most used languages" width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=vishnudixit-everis&amp;theme=github_dark"/>
 </p>
 <p align="center">
-  <img alt="GitHub contribution streak" width="98%" src="https://streak-stats.demolab.com?user=vishnudixit-everis&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0B1220&amp;ring=36D7C4&amp;fire=63A9F8&amp;currStreakLabel=36D7C4"/>
+  <img alt="GitHub contribution streak" width="82%" src="https://streak-stats.demolab.com?user=vishnudixit-everis&amp;theme=dark&amp;hide_border=true&amp;background=0B1220&amp;stroke=657B8C&amp;ring=36D7C4&amp;fire=63A9F8&amp;currStreakNum=FFFFFF&amp;currStreakLabel=36D7C4&amp;sideNums=E6EDF3&amp;sideLabels=CBD9E7&amp;dates=9DAFC1"/>
 </p>
 
-<sub>Public GitHub statistics; language breakdown may include imported repositories.</sub>
+<sub>Public GitHub statistics; languages are grouped by repository, including imported projects.</sub>
 
 ## Featured projects
 
