@@ -1,4 +1,4 @@
-![Vishnu Dixit — Full-Stack & Generative AI Developer](./developer-banner.svg)
+![Vishnu Dixit — AI & Full-Stack Engineer](./ai-engineer-banner.svg)
 
 <p align="center">
   <a href="https://www.linkedin.com/in/v1shnudixit/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
@@ -7,7 +7,7 @@
 
 ## About me
 
-I'm **Vishnu Dixit**, a **Full-Stack & Generative AI Developer** passionate about building intelligent, reliable software — from responsive interfaces and scalable APIs to LLM-powered agents and automated workflows.
+I'm **Vishnu Dixit**, a **AI & Full-Stack Engineer** passionate about building intelligent, reliable software — from responsive interfaces and scalable APIs to LLM-powered agents and automated workflows.
 
 - **Full-stack development:** Building end-to-end web applications, backend services, and API integrations.
 - **Generative AI:** Working with LLM-powered applications, AI agents, prompt engineering, and intelligent automation.
