@@ -89,7 +89,7 @@ jobs:
               ordered = sorted(days)
               if not 364 <= len(ordered) <= 367:
                   raise ValueError("Incomplete past-year calendar")
-              if ordered[-1] not in (today, today - timedelta(days=1)):
+              if abs((ordered[-1] - today).days) > 1:
                   raise ValueError("Calendar is stale")
               if any(b - a != timedelta(days=1) for a, b in zip(ordered, ordered[1:])):
                   raise ValueError("Missing calendar dates")
@@ -120,7 +120,7 @@ jobs:
                       calendar = parse_calendar(html.decode("utf-8"), today)
                       break
                   except (OSError, UnicodeError, ValueError) as exc:
-                      print(f"Calendar attempt {attempt + 1}: {type(exc).__name__}")
+                      print(f"Calendar attempt {attempt + 1}: {type(exc).__name__}: {exc}")
               if calendar is not None:
                   break
               time.sleep(2 ** attempt)
@@ -137,7 +137,7 @@ jobs:
           # Today may still be in progress, so an empty today does not end
           # an otherwise active streak through yesterday.
           i = len(dates) - 1
-          if dates[i] == today and not days[dates[i]]:
+          if dates[i] >= today and not days[dates[i]]:
               i -= 1
           current = 0
           while i >= 0 and days[dates[i]]:
@@ -161,7 +161,7 @@ jobs:
               badge("Longest streak", day_label(longest), "86198f", "Longest streak (past year)"),
               "</p>",
               "",
-              f"<sub>Updated {today.isoformat()} UTC from GitHub's native contribution calendar. Includes anonymized private contributions when enabled. Contributions include more than commits; streaks cover the displayed past-year calendar.</sub>",
+              f"<sub>Calendar through {dates[-1].isoformat()}, updated from GitHub's native contribution calendar. Includes anonymized private contributions when enabled. Contributions include more than commits; streaks cover the displayed past-year calendar.</sub>",
               end,
           ])
           path = Path("README.md")
