@@ -65,6 +65,18 @@ jobs:
                       self.tips[self.tip] = " ".join("".join(self.buffer).split())
                       self.tip = None
 
+          def normalize_calendar(days, today):
+              # The API and HTML may include padding to complete calendar
+              # weeks. Select exactly the trailing 365 dates, not the padding.
+              for last in (today, today + timedelta(days=1), today - timedelta(days=1)):
+                  first = last - timedelta(days=364)
+                  ordered = [first + timedelta(days=i) for i in range(365)]
+                  if all(day in days for day in ordered):
+                      return ordered, {day: days[day] for day in ordered}
+              ordered = sorted(days)
+              span = f"{ordered[0]} to {ordered[-1]}" if ordered else "empty"
+              raise ValueError(f"Incomplete trailing-year calendar ({len(ordered)} dates; {span})")
+
           def parse_calendar(html, today):
               parser = CalendarParser()
               parser.feed(html)
@@ -88,14 +100,7 @@ jobs:
                   if day in days and days[day] != count:
                       raise ValueError("Conflicting daily contribution counts")
                   days[day] = count
-              ordered = sorted(days)
-              if not 364 <= len(ordered) <= 367:
-                  raise ValueError(f"Incomplete past-year calendar ({len(ordered)} dates)")
-              if abs((ordered[-1] - today).days) > 1:
-                  raise ValueError("Calendar is stale")
-              if any(b - a != timedelta(days=1) for a, b in zip(ordered, ordered[1:])):
-                  raise ValueError("Missing calendar dates")
-              return ordered, days
+              return normalize_calendar(days, today)
 
           login = os.environ["PROFILE_LOGIN"]
           today = datetime.now(timezone.utc).date()
@@ -131,19 +136,15 @@ jobs:
               cal = collection["contributionCalendar"]
               days = {date.fromisoformat(d["date"]): d["contributionCount"]
                       for week in cal["weeks"] for d in week["contributionDays"]}
-              dates = sorted(days)
-              if not 364 <= len(dates) <= 367 or abs((dates[-1] - today).days) > 1:
-                  raise ValueError("GraphQL calendar is incomplete or stale")
-              if any(b - a != timedelta(days=1) for a, b in zip(dates, dates[1:])):
-                  raise ValueError("GraphQL calendar has missing dates")
-              if sum(days.values()) != cal["totalContributions"]:
+              dates, normalized = normalize_calendar(days, today)
+              if sum(days.values()) != cal["totalContributions"] and sum(normalized.values()) != cal["totalContributions"]:
                   raise ValueError("GraphQL daily counts do not match total")
               # This profile is explicitly configured to share private counts.
               # Do not replace its stats with a public-only API result.
               if restricted <= 0 or restricted > cal["totalContributions"]:
                   raise ValueError("GraphQL did not confirm anonymized private counts")
               print("GraphQL confirmed anonymized private contributions are included.")
-              return dates, days
+              return dates, normalized
 
           calendar = None
           try:
