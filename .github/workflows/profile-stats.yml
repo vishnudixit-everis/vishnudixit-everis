@@ -114,26 +114,37 @@ jobs:
               }),
           ]
           def graphql_calendar():
-              query = """query($login: String!) {
-                user(login: $login) {
-                  contributionsCollection {
-                    restrictedContributionsCount
-                    contributionCalendar {
-                      totalContributions
-                      weeks { contributionDays { date contributionCount } }
-                    }
-                  }
+              fields = """
+                restrictedContributionsCount
+                contributionCalendar {
+                  totalContributions
+                  weeks { contributionDays { date contributionCount } }
                 }
-              }"""
+              """
+              personal = os.environ.get("USE_PERSONAL_TOKEN") == "true"
+              query = "query($login: String!) { user(login: $login) { contributionsCollection {" + fields + "} } }"
+              variables = {"login": login}
+              key = "user"
+              if personal:
+                  query = ("query($from: DateTime!, $to: DateTime!) { viewer { login "
+                           "contributionsCollection(from: $from, to: $to) {" + fields + "} } }")
+                  variables = {
+                      "from": (today - timedelta(days=364)).isoformat() + "T00:00:00Z",
+                      "to": today.isoformat() + "T23:59:59Z",
+                  }
+                  key = "viewer"
               req = Request("https://api.github.com/graphql",
-                  data=json.dumps({"query": query, "variables": {"login": login}}).encode(),
+                  data=json.dumps({"query": query, "variables": variables}).encode(),
                   headers={"Authorization": "Bearer " + os.environ["PROFILE_STATS_TOKEN"],
                            "Content-Type": "application/json", "User-Agent": "ProfileStatsRefresh/1.0"})
               with urlopen(req, timeout=25) as response:
                   result = json.load(response)
               if result.get("errors"):
                   raise ValueError("GraphQL did not authorize contribution calendar access")
-              collection = result["data"]["user"]["contributionsCollection"]
+              profile = result["data"][key]
+              if personal and profile.get("login", "").lower() != login.lower():
+                  raise ValueError("Personal token belongs to a different GitHub account")
+              collection = profile["contributionsCollection"]
               restricted = collection["restrictedContributionsCount"]
               cal = collection["contributionCalendar"]
               days = {date.fromisoformat(d["date"]): d["contributionCount"]
@@ -141,12 +152,13 @@ jobs:
               dates, normalized = normalize_calendar(days, today)
               if sum(days.values()) != cal["totalContributions"] and sum(normalized.values()) != cal["totalContributions"]:
                   raise ValueError("GraphQL daily counts do not match total")
-              # This profile is explicitly configured to share private counts.
-              # Do not replace its stats with a public-only API result.
-              if (restricted <= 0 and os.environ.get("USE_PERSONAL_TOKEN") != "true") or restricted > cal["totalContributions"]:
+              if (restricted <= 0 and not personal) or restricted > cal["totalContributions"]:
                   raise ValueError("GraphQL did not confirm anonymized private counts")
               if restricted > 0:
                   print("GraphQL confirmed anonymized private contributions are included.")
+              if personal:
+                  print("Verified token owner and requested exact trailing-year calendar.")
+              print(f"Calendar API date range: {dates[0]} to {dates[-1]}.")
               return dates, normalized
 
           calendar = None
