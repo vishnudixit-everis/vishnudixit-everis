@@ -1,11 +1,11 @@
 ![Vishnu Dixit — AI & Full-Stack Engineer](./ai-engineer-banner.svg)
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/v1shnudixit/"><img src="./assets/links/linkedin.svg?v=violet" alt="LinkedIn" width="67" height="19"/></a> ·
-  <a href="https://leetcode.com/u/v1shnudixit/"><img src="./assets/links/leetcode.svg?v=violet" alt="LeetCode" width="69" height="19"/></a> ·
-  <a href="https://takeuforward.org/profile/v1shnudixit"><img src="./assets/links/takeuforward.svg?v=violet" alt="TakeUForward" width="110" height="19"/></a> ·
-  <a href="https://potfoliovishnu.vercel.app/"><img src="./assets/links/portfolio.svg?v=violet" alt="Portfolio" width="65" height="19"/></a> ·
-  <a href="https://github.com/vishnudixit-everis?tab=repositories"><img src="./assets/links/github-projects.svg?v=violet" alt="GitHub Projects" width="116" height="19"/></a>
+  <a href="https://www.linkedin.com/in/v1shnudixit/"><img src="https://github.com/vishnudixit-everis/vishnudixit-everis/raw/23c2546730f29e87684d0a2bc7e0c59750399d42/assets/links/linkedin.svg" alt="LinkedIn" width="67" height="19"/></a> ·
+  <a href="https://leetcode.com/u/v1shnudixit/"><img src="https://github.com/vishnudixit-everis/vishnudixit-everis/raw/23c2546730f29e87684d0a2bc7e0c59750399d42/assets/links/leetcode.svg" alt="LeetCode" width="69" height="19"/></a> ·
+  <a href="https://takeuforward.org/profile/v1shnudixit"><img src="https://github.com/vishnudixit-everis/vishnudixit-everis/raw/23c2546730f29e87684d0a2bc7e0c59750399d42/assets/links/takeuforward.svg" alt="TakeUForward" width="110" height="19"/></a> ·
+  <a href="https://potfoliovishnu.vercel.app/"><img src="https://github.com/vishnudixit-everis/vishnudixit-everis/raw/23c2546730f29e87684d0a2bc7e0c59750399d42/assets/links/portfolio.svg" alt="Portfolio" width="65" height="19"/></a> ·
+  <a href="https://github.com/vishnudixit-everis?tab=repositories"><img src="https://github.com/vishnudixit-everis/vishnudixit-everis/raw/23c2546730f29e87684d0a2bc7e0c59750399d42/assets/links/github-projects.svg" alt="GitHub Projects" width="116" height="19"/></a>
 </p>
 
 ## About me
@@ -54,13 +54,15 @@ I'm Vishnu Dixit, an **AI & Full-Stack Engineer** focused on building intelligen
 
 ## GitHub activity
 
+<!-- PROFILE-STATS:START -->
 <p align="center">
-  <img alt="Contributions (past year): 409" src="https://img.shields.io/badge/Contributions%20(past%20year)-409-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
+  <img alt="Contributions (past year): 423" src="https://img.shields.io/badge/Contributions%20(past%20year)-423-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
   <img alt="Current streak: 1 day" src="https://img.shields.io/badge/Current%20streak-1%20day-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
   <img alt="Longest streak (past year): 8 days" src="https://img.shields.io/badge/Longest%20streak-8%20days-86198f?style=for-the-badge&amp;labelColor=1e1b4b"/>
 </p>
 
-<sub>Snapshot from GitHub's native contribution calendar on 27 Dec 2026, at the time of this color-theme update. Includes anonymized private activity. Contributions include more than commits; live totals may change.</sub>
+<sub>Updated 2026-12-27 UTC from GitHub's native contribution calendar. Includes anonymized private contributions when enabled. Contributions include more than commits; streaks cover the displayed past-year calendar.</sub>
+<!-- PROFILE-STATS:END -->
 
 [View live contribution calendar](https://github.com/vishnudixit-everis)
 
