@@ -25,6 +25,7 @@ jobs:
         env:
           PROFILE_LOGIN: vishnudixit-everis
           PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
+          USE_PERSONAL_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN != '' }}
         run: |
           python3 - <<'PY'
           from datetime import date, datetime, timedelta, timezone
@@ -38,7 +39,7 @@ jobs:
           import os
           import json
 
-          # Read only the calendar and aggregate counts; never query private repo names.
+          # Read only aggregate calendar counts; never query private repo names.
           # Use the repository token by default, with an optional user-provided
           # read:user-only secret if GitHub denies calendar access.
           class CalendarParser(HTMLParser):
@@ -142,9 +143,10 @@ jobs:
                   raise ValueError("GraphQL daily counts do not match total")
               # This profile is explicitly configured to share private counts.
               # Do not replace its stats with a public-only API result.
-              if restricted <= 0 or restricted > cal["totalContributions"]:
+              if (restricted <= 0 and os.environ.get("USE_PERSONAL_TOKEN") != "true") or restricted > cal["totalContributions"]:
                   raise ValueError("GraphQL did not confirm anonymized private counts")
-              print("GraphQL confirmed anonymized private contributions are included.")
+              if restricted > 0:
+                  print("GraphQL confirmed anonymized private contributions are included.")
               return dates, normalized
 
           calendar = None
@@ -172,9 +174,15 @@ jobs:
               time.sleep(2 ** attempt)
           if calendar is None:
               raise SystemExit("Public native calendar unavailable; existing stats preserved. No lower API-only result published.")
+          source = "public"
           try:
               api_dates, api_days = graphql_calendar()
-              print(f"API calendar cross-check: {sum(api_days.values())} contributions; native calendar is authoritative.")
+              print(f"API calendar cross-check: {sum(api_days.values())} contributions.")
+              if os.environ.get("USE_PERSONAL_TOKEN") == "true" and sum(api_days.values()) >= sum(calendar[1].values()):
+                  calendar = api_dates, api_days
+                  source = "authenticated"
+              elif os.environ.get("USE_PERSONAL_TOKEN") == "true":
+                  print("Personal-token result is lower than the public graph; keeping public counts.")
           except (OSError, ValueError, KeyError, TypeError) as exc:
               print(f"API cross-check unavailable: {type(exc).__name__}: {exc}")
 
@@ -207,12 +215,12 @@ jobs:
           block = "\n".join([
               start,
               '<p align="center">',
-              badge("Contributions (past year)", total, "4f46e5"),
+              badge("Contributions (past year)" if source == "authenticated" else "Visible contributions (past year)", total, "4f46e5"),
               badge("Current streak", day_label(current), "4f46e5"),
               badge("Longest streak", day_label(longest), "86198f", "Longest streak (past year)"),
               "</p>",
               "",
-              f"<sub>Calendar through {dates[-1].isoformat()}, updated from GitHub's native contribution calendar. Includes anonymized private contributions when enabled. Contributions include more than commits; streaks cover the displayed past-year calendar.</sub>",
+              f"<sub>Calendar through {dates[-1].isoformat()}, refreshed daily from GitHub. {'Authenticated aggregate calendar; no private repository details are published.' if source == 'authenticated' else 'Publicly visible calendar, including opted-in anonymized private contributions. The signed-in owner view can show additional activity.'} Contributions include more than commits; streaks cover the trailing year.</sub>",
               end,
           ])
           path = Path("README.md")
