@@ -3,6 +3,8 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/v1shnudixit/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
   <a href="https://github.com/vishnudixit-everis?tab=repositories"><img alt="GitHub repositories" src="https://img.shields.io/badge/GitHub-Explore_projects-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
+  <a href="https://leetcode.com/u/v1shnudixit/"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-Practice-FFA116?style=for-the-badge&logo=leetcode&logoColor=black"/></a>
+  <a href="https://takeuforward.org/profile/v1shnudixit"><img alt="TakeUForward" src="https://img.shields.io/badge/TakeUForward-DSA-DF3747?style=for-the-badge"/></a>
 </p>
 
 ## About me
