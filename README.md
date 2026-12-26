@@ -56,12 +56,12 @@ I'm Vishnu Dixit, an **AI & Full-Stack Engineer** focused on building intelligen
 
 <!-- PROFILE-STATS:START -->
 <p align="center">
-  <img alt="Contributions (past year): 423" src="https://img.shields.io/badge/Contributions%20(past%20year)-423-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
-  <img alt="Current streak: 1 day" src="https://img.shields.io/badge/Current%20streak-1%20day-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
+  <img alt="Contributions (past year): 308" src="https://img.shields.io/badge/Contributions%20%28past%20year%29-308-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
+  <img alt="Current streak: 3 days" src="https://img.shields.io/badge/Current%20streak-3%20days-4f46e5?style=for-the-badge&amp;labelColor=1e1b4b"/>
   <img alt="Longest streak (past year): 8 days" src="https://img.shields.io/badge/Longest%20streak-8%20days-86198f?style=for-the-badge&amp;labelColor=1e1b4b"/>
 </p>
 
-<sub>Updated 2026-12-27 UTC from GitHub's native contribution calendar. Includes anonymized private contributions when enabled. Contributions include more than commits; streaks cover the displayed past-year calendar.</sub>
+<sub>Calendar through 2026-12-26, updated from GitHub's native contribution calendar. Includes anonymized private contributions when enabled. Contributions include more than commits; streaks cover the displayed past-year calendar.</sub>
 <!-- PROFILE-STATS:END -->
 
 [View live contribution calendar](https://github.com/vishnudixit-everis)
