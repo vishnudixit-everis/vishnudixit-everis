@@ -70,6 +70,8 @@ I'm Vishnu Dixit, an **AI & Full-Stack Engineer** focused on building intelligen
   <img alt="Public repository language breakdown" width="55%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=vishnudixit-everis&amp;theme=dracula"/>
 </p>
 
+<sub>Languages are grouped by public repositories and include imported code; this is not a measure of private work or overall proficiency.</sub>
+
 ---
 
 <p align="center"><strong>Build thoughtfully. Keep learning. Ship with purpose.</strong></p>
